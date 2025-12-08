@@ -1,0 +1,74 @@
+/:
+  controller: Base
+  action: index
+
+/contact:
+  controller: Base
+  action: contact
+
+
+/mon-super-portfolio:
+  controller: Base
+  action: portfolio
+
+
+/login:
+  controller: Auth
+  action: login
+
+/logout:
+    controller: Auth
+    action: logout
+
+/register:
+  controller: Auth
+  action: register
+
+
+/forgot-password:
+  controller: Auth
+  action: forgotPassword
+
+/reset-password:
+  controller: Auth
+  action: resetPassword
+
+/admin/users:
+  controller: User
+  action: index
+
+/admin/users/create:
+  controller: User
+  action: create
+
+/admin/users/edit:
+  controller: User
+  action: edit
+
+/admin/users/delete:
+  controller: User
+  action: delete
+
+/admin/pages:
+  controller: Page
+  action: index
+
+/admin/pages/create:
+  controller: Page
+  action: create
+
+/admin/pages/edit:
+  controller: Page
+  action: edit
+
+/admin/pages/delete:
+  controller: Page
+  action: delete
+
+/page:
+  controller: Page
+  action: show
+
+/verify:
+  controller: Auth
+  action: verify
