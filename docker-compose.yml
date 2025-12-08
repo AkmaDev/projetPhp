@@ -7,14 +7,15 @@ services:
       dockerfile: Dockerfile
     container_name: php-apache
     ports:
-      - "8080:80"             # Accès HTTP à Apache -> http://localhost:8080
+      - "8080:80"             
     volumes:
-      - ./www:/var/www/html:cached  # ton code PHP (www/)
+      - ./www:/var/www/html:cached  
       - ./php.ini:/usr/local/etc/php/conf.d/custom.ini:ro
     environment:
       - APACHE_LOG_DIR=/var/log/apache2
     depends_on:
       - db
+      - mailhog
 
   db:
     image: postgres:15-alpine
@@ -27,7 +28,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     ports:
-      - "5432:5432"           # optionnel, utile si tu veux te connecter depuis l'hôte
+      - "5432:5432"           
 
   pgadmin:
     image: dpage/pgadmin4:7
@@ -37,11 +38,20 @@ services:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
     ports:
-      - "5050:80"             # Accès pgAdmin -> http://localhost:5050
+      - "5050:80"             
     volumes:
       - pgadmin-data:/var/lib/pgadmin
     depends_on:
       - db
+
+# MAILHOG - SERVEUR SMTP LOCAL
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: mailhog
+    ports:
+      - "1025:1025"  
+      - "8025:8025"  
+    restart: unless-stopped
 
 volumes:
   pgdata:

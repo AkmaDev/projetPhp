@@ -19,3 +19,7 @@ CREATE TABLE IF NOT EXISTS public."user"
 
 ALTER TABLE IF EXISTS public."user"
     OWNER to devuser;
+
+ALTER TABLE public."user" ADD COLUMN IF NOT EXISTS token VARCHAR(255);
+ALTER TABLE public."user" ADD COLUMN IF NOT EXISTS reset_token VARCHAR(255);
+ALTER TABLE public."user" ADD COLUMN IF NOT EXISTS reset_expires TIMESTAMP;
