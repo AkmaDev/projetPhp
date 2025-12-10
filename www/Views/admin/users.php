@@ -2,7 +2,7 @@
 
 <h2>Gestion des utilisateurs</h2>
 
-<a href="/admin/users/create">+ Créer un utilisateur</a>
+<p><a href="/admin/users/create">+ Créer un utilisateur</a></p>
 
 <table border="1">
     <tr>
@@ -27,3 +27,5 @@
     </tr>
     <?php endforeach; ?>
 </table>
+
+<p><a href="/admin/pages">Gestion des Pages →</a></p>

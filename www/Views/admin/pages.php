@@ -2,7 +2,7 @@
 
 <h2>Gestion des pages</h2>
 
-<a href="/admin/pages/create">+ Créer une page</a>
+<p><a href="/admin/pages/create">+ Créer une page</a></p>
 
 <table border="1">
     <tr>
@@ -26,3 +26,5 @@
     </tr>
     <?php endforeach; ?>
 </table>
+
+<p><a href="/">← Retour à l'accueil</a></p>

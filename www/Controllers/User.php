@@ -73,17 +73,30 @@ class User
         $render->assign("user", json_encode($user));
         $render->render();
     }
-    
-    //  DELETE 
+
+//  DELETE 
     public function delete(): void
     {
-        $this->checkAuth();
-        
+        $this->checkAuth(); // session_start est déjà là
+
         $id = $_GET['id'] ?? 0;
         $userModel = new UserModel();
         $userModel->delete($id);
-        
+
+        // Vérifier s'il reste au moins 1 utilisateur
+        $remainingUsers = $userModel->getAll();
+
+        if (count($remainingUsers) === 0) {
+
+            // Plus aucun user → déconnexion forcée
+            session_destroy();
+
+            header('Location: /login');
+            exit;
+        }
+
         header('Location: /admin/users');
         exit;
     }
+
 }

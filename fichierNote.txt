@@ -1,0 +1,118 @@
+quand on veut mettre le même mot de passe que l'ancien qu'on veut changer, un message qui demande de mettre un nouveau mot de passe 
+
+actif ??? Quand ?? : l'utilisateur doit cliquer sur le lien pour confirmer son mail 
+
+gestion compte admin
+
+Vu qu'il y a pas de bouton de deconnexion
+on sait pas non plus qui est connecté
+
+
+par défaut actif, l'utilisateur créé par l'admin
+
+
+Quand on supprime tous les users en étant sur la page des users, on doit pouvoir détecter que personne n'est connecté donc on repars sur la page de connexion ou création de compte
+
+
+Quand on essaie d'éditer les pages, on devrait avoir accès à la liste
+
+Exactement comme avec delete
+
+Pourquoi les liens vers edit et delete si la page create fait tout ? 
+
+
+si tu mets /toto il n'ira pas chercher dans la
+
+
+
+Failles de sécurité ??
+caractères spéciaux
+spécificités d'un mot de passe correct
+
+
+
+
+
+
+
+
+
+✅ QUESTIONS FACTUELLES SUR LE SINGLETON
+Définition & principe
+
+Qu’est-ce qu’un Singleton ?
+
+Quel est l’objectif principal d’un Singleton ?
+
+Combien d’instances un Singleton peut-il avoir ?
+
+Qu’est-ce qui garantit qu’on ne peut pas créer plusieurs instances ?
+
+Structure obligatoire
+
+Pourquoi le constructeur d’un Singleton est-il private ?
+
+À quoi sert la propriété static $instance ?
+
+À quoi sert la méthode getInstance() ?
+
+Pourquoi getInstance() est-elle static ?
+
+Pourquoi empêche-t-on le clonage d’un Singleton ?
+
+Pourquoi empêche-t-on la désérialisation d’un Singleton ?
+
+Utilisation pratique dans le projet
+
+Dans un MVC, quel composant est le plus souvent implémenté en Singleton ?
+
+Pourquoi la connexion à la BDD doit être un Singleton ?
+
+Que se passe-t-il si tu n’utilises pas un Singleton pour la BDD ?
+
+Comment récupère-t-on la connexion PDO depuis un Singleton ?
+
+Pourquoi un Singleton améliore les performances d’un CMS ?
+
+Avantages
+
+Quels sont les avantages d’un Singleton ?
+
+Pourquoi un Singleton facilite-t-il le débogage ?
+
+Pourquoi un Singleton évite la duplication de ressources ?
+
+Inconvénients
+
+Quels sont les inconvénients d’un Singleton ?
+
+Pourquoi certains développeurs disent que le Singleton est un anti-pattern ?
+
+Pourquoi le Singleton peut rendre les tests unitaires complexes ?
+
+Comparaisons & alternatives
+
+Quelle est la différence entre un Singleton et une classe statique ?
+
+Quelle est la différence entre un Singleton et une variable globale ?
+
+Quelle alternative moderne remplace souvent le Singleton dans les frameworks (ex : Symfony) ?
+
+Quelle est la différence entre Singleton et Service Container / DI ?
+
+Fonctionnement PHP
+
+Pourquoi doit-on utiliser self::$instance et pas $this->instance ?
+
+Que se passe-t-il si tu appelles plusieurs fois getInstance() ?
+
+À quel moment le Singleton est-il instancié ?
+
+Qu’est-ce qu’un “lazy Singleton” ?
+
+Comment empêcher qu’un Singleton soit instancié via new dans un autre namespace ?
+
+
+Quelle est la différence, site statique et site dynamique
+
+

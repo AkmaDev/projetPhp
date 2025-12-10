@@ -34,6 +34,7 @@ spl_autoload_register(function ($class){
 
 echo "";
 
+
 $requestUri = strtok($_SERVER["REQUEST_URI"], "?");
 if(\strlen($requestUri)>1)
     $requestUri = rtrim($requestUri, "/");

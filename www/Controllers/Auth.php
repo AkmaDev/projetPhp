@@ -8,9 +8,9 @@ class Auth
 {
     //  LOGIN 
     public function login(): void
-    {
+    {   
         session_start();
-        
+
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = $_POST['email'] ?? '';
             $password = $_POST['password'] ?? '';
@@ -19,9 +19,12 @@ class Auth
             $user = $userModel->findByEmail($email);
             
             if ($user && password_verify($password, $user['pwd'])) {
+                
                 if ($user['is_active']) {
                     $_SESSION['user_id'] = $user['id'];
                     $_SESSION['user_email'] = $user['email'];
+                    $_SESSION['username'] = $user['firstname'];
+                    
                     header('Location: /admin/users');
                     exit;
                 } else {

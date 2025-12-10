@@ -70,27 +70,39 @@ class Page
     public function edit(): void
     {
         $this->checkAuth();
-        
-        $id = $_GET['id'] ?? 0;
+
+        if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
+            header('Location: /admin/pages');
+            exit;
+        }
+
+        $id = (int)$_GET['id'];
         $pageModel = new PageModel();
-        
+
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $title = $_POST['title'] ?? '';
             $slug = $_POST['slug'] ?? '';
             $content = $_POST['content'] ?? '';
             $status = $_POST['status'] ?? 'draft';
-            
+
             $pageModel->update($id, $title, $slug, $content, $status);
             header('Location: /admin/pages');
             exit;
         }
-        
+
         $page = $pageModel->findById($id);
-        
+
+        if (!$page) {
+            // La page n’existe pas → retour propre
+            header('Location: /admin/pages');
+            exit;
+        }
+
         $render = new Render("admin/page-edit", "backoffice");
         $render->assign("page", json_encode($page));
         $render->render();
     }
+
     
     // ========== DELETE ==========
     public function delete(): void
